@@ -1,0 +1,35 @@
+{
+ "identidade": {},
+ "tudo branco": {},
+ "média": {
+  "k": 3
+ },
+ "mediana": {
+  "k": 3
+ },
+ "gaussiano": {
+  "sigma": 0.3
+ },
+ "expansão de histograma": {
+  "p_min": 3,
+  "p_max": 20
+ },
+ "Otsu": {},
+ "Sauvola": {
+  "janela": 9,
+  "k": 0.6
+ },
+ "correção de fundo": {
+  "janela": 21,
+  "estimador": "mediana",
+  "operacao": "divisao"
+ },
+ "fundo + expansão": {
+  "janela": 15,
+  "p_min": 3,
+  "p_max": 25
+ },
+ "fundo + Otsu": {
+  "janela": 7
+ }
+}
