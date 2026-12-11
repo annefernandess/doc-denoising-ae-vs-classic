@@ -2,8 +2,6 @@
 
 Projeto final da disciplina Aprendizado Profundo (UFPB, 2026.2).
 
-**Status:** em início de implementação. Ainda não há resultados.
-
 ## Pergunta
 
 Quando o deep learning compensa em relação a um filtro clássico de processamento de imagens na restauração de documentos escaneados, e até onde ele generaliza para ruídos que não viu no treino?
@@ -18,8 +16,6 @@ Competição [Denoising Dirty Documents](https://www.kaggle.com/c/denoising-dirt
 
 ## Notebooks
 
-Os notebooks serão executados nesta ordem (`01` e `02` são independentes entre si):
-
 | Notebook | Conteúdo |
 | --- | --- |
 | `00_eda_e_divisao` | Análise dos dados e divisão em teste e folds |
@@ -28,15 +24,5 @@ Os notebooks serão executados nesta ordem (`01` e `02` são independentes entre
 | `03_generalizacao` | Ruídos não vistos no treino |
 | `04_comparacao_final` | Comparação final; único uso do conjunto de teste |
 | `05_ocr_bonus` | Impacto no OCR (opcional) |
-
-## Estrutura planejada
-
-```
-├── data/         # imagens (fora do git)
-├── splits/       # ids de teste e folds
-├── src/          # código reutilizado pelos notebooks
-├── notebooks/
-└── resultados/   # tabelas, figuras e modelos gerados
-```
 
 A especificação completa do projeto está em [CLAUDE.md](CLAUDE.md).
