@@ -1,0 +1,9 @@
+{
+ "n_dev": 112,
+ "sigma_ruido_real": 0.0948,
+ "altura_letra_max_px": 28,
+ "entre_linhas_max_px": 38,
+ "espessura_traco_mediana_px": 2.0,
+ "rmse_identidade": 0.1548,
+ "rmse_tudo_branco": 0.289
+}
