@@ -1,0 +1,14 @@
+# Python 3.12. Instale com: pip install -r requirements.txt
+ipykernel==7.4.0
+matplotlib==3.11.2
+notebook==7.6.5
+numpy==2.5.4
+opencv-python==5.1.0.95
+pandas==3.1.1
+pillow==13.0.0
+pyarrow==26.0.1
+scikit-image==0.26.0
+scikit-learn==1.9.1
+scipy==1.18.1
+torch==2.15.0
+torchvision==0.29.2
