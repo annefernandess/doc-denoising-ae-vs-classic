@@ -1,0 +1,98 @@
+[
+ {
+  "filtro": "mediana",
+  "ruído": "gaussiano",
+  "nível": 0.05,
+  "parametros": {
+   "k": 3
+  }
+ },
+ {
+  "filtro": "gaussiano",
+  "ruído": "gaussiano",
+  "nível": 0.05,
+  "parametros": {
+   "sigma": 0.3
+  }
+ },
+ {
+  "filtro": "mediana",
+  "ruído": "gaussiano",
+  "nível": 0.1,
+  "parametros": {
+   "k": 3
+  }
+ },
+ {
+  "filtro": "gaussiano",
+  "ruído": "gaussiano",
+  "nível": 0.1,
+  "parametros": {
+   "sigma": 0.3
+  }
+ },
+ {
+  "filtro": "mediana",
+  "ruído": "gaussiano",
+  "nível": 0.2,
+  "parametros": {
+   "k": 3
+  }
+ },
+ {
+  "filtro": "gaussiano",
+  "ruído": "gaussiano",
+  "nível": 0.2,
+  "parametros": {
+   "sigma": 0.5
+  }
+ },
+ {
+  "filtro": "mediana",
+  "ruído": "gaussiano",
+  "nível": 0.3,
+  "parametros": {
+   "k": 3
+  }
+ },
+ {
+  "filtro": "gaussiano",
+  "ruído": "gaussiano",
+  "nível": 0.3,
+  "parametros": {
+   "sigma": 0.75
+  }
+ },
+ {
+  "filtro": "mediana",
+  "ruído": "sal e pimenta",
+  "nível": 0.011854929849505424,
+  "parametros": {
+   "k": 3
+  }
+ },
+ {
+  "filtro": "gaussiano",
+  "ruído": "sal e pimenta",
+  "nível": 0.011854929849505424,
+  "parametros": {
+   "sigma": 0.5
+  }
+ },
+ {
+  "filtro": "mediana",
+  "ruído": "sal e pimenta",
+  "nível": 0.10041245818138123,
+  "parametros": {
+   "k": 3
+  }
+ },
+ {
+  "filtro": "gaussiano",
+  "ruído": "sal e pimenta",
+  "nível": 0.10041245818138123,
+  "parametros": {
+   "sigma": 0.75
+  }
+ }
+]
