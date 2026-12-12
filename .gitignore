@@ -4,3 +4,5 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 CLAUDE.md
+resultados/modelos/gargalo-*.pt
+resultados/modelos/final_A_*.pt
