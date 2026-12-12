@@ -23,3 +23,22 @@
 | 19 | Correção de fundo | Mediana de 21 px, com divisão | CV | RMSE 0,050; a mediana ignora a tinta enquanto ela for minoria na janela | 01, 6 |
 | 20 | Combinação de filtros | Correção de fundo (15 px) + expansão (percentis 3 e 25) | dados + CV | Sobra papel irregular e tinta clareada após a correção; RMSE cai de 0,050 para 0,033 | 01, 6.1 |
 | 21 | Representante clássico na comparação final | Correção de fundo + expansão | CV | Melhor em RMSE, PSNR e SSIM | 01, 7 |
+| 22 | Função de perda | Entropia cruzada binária, com a Sigmoid embutida (em vez do MSE planejado) | dados + teoria | Sigmoid + MSE colapsou em "tudo branco" (RMSE 0,3091, 100% dos pixels saturados); Golik, Doetsch e Ney (2013); saída linear + MSE ficou 30% pior (0,0311 contra 0,0239) | 02, 1.1 e 4.2 |
+| 23 | Ativação, inicialização e otimizador | ReLU, He, Adam | teoria | Nair e Hinton (2010); Glorot, Bordes e Bengio (2011); He et al. (2015); Kingma e Ba (2015) | 02, 1 |
+| 24 | Tamanho do lote | 32 patches (8 com patch 128, mesmos pixels por passo) | teoria + restrição | Bengio (2012); não buscado por tempo | 02, 1 |
+| 25 | Augmentation | Inversões horizontais e verticais; sem rotação nem brilho | teoria + dados | Simard, Steinkraus e Platt (2003); páginas alinhadas | 02, 1 |
+| 26 | Níveis de redução | 2 (campo receptivo de 33 px) | dados + CV | Maior letra 28 px; 3 níveis: RMSE 0,0435 contra 0,0239 | 02, 2 e 4.2 |
+| 27 | Convolução transposta | Kernel 4, stride 2 | teoria | Odena, Dumoulin e Olah (2016); papel sai uniforme (desvio 0,0002) | 02, 2 e 7.1 |
+| 28 | Camada oculta da rede densa | $h = \sqrt{4096 \cdot g}$ | teoria | Masters (1993) [a confirmar] | 02, 2 |
+| 29 | Larguras testadas | {8, 16, 32}; 64 excluída | restrição | 18 s por época com 64 canais, cerca de 6 h por rede | 02, 3 |
+| 30 | Busca em etapas | Triagem de 16 combinações (3 folds, 15 épocas); 3 melhores em 5 folds até 60 épocas; depois fatores, taxa de A e C e tamanhos | teoria + restrição | Jamieson e Talwalkar (2016); Bengio (2012); custo total medido de 9,4 h | 02, 3 |
+| 31 | Paciência do early stopping | 12 épocas | dados | Em 95% dos treinos, o maior intervalo entre melhoras foi de 11 épocas ou menos | 02, 3.2 |
+| 32 | Taxa e weight decay (rede B) | 3e-3, sem weight decay | CV | 0,0241 ± 0,0006; weight decay de 1e-2 colapsa | 02, 4.1 |
+| 33 | Tamanho do patch | 64 | CV | Empata com 128 (0,0239 contra 0,0243); regra de um erro-padrão | 02, 4.2 |
+| 34 | Taxa de A e C | A: 3e-4; C: 3e-3 | CV | Grade estendida nas bordas; A 0,2223 e C 0,0166 em 3 folds | 02, 4.3 |
+| 35 | Tamanho das redes | A: gargalo 256; B e C: 32 canais (borda da grade) | CV + restrição | 0,2216; 0,0206; 0,0149 | 02, 4.4 |
+| 36 | Teto de épocas | 60 na busca; 150 na validação longa | restrição | As curvas de 60 épocas ainda desciam | 02, 3 e 5 |
+| 37 | Dropout | Não usado | dados | Sem sobreajuste: erro de treino igual ao de validação | 02, 5 |
+| 38 | Melhor rede | C (com skips, 32 canais): RMSE 0,0139 ± 0,0016 fora do fold | CV | Vence o filtro clássico (0,0330) em 112 de 112 documentos | 02, 6 |
+| 39 | Treino final | Todo o desenvolvimento; épocas A 147, B 112, C 87 (mediana); sementes 42, 43 e 44 | teoria | Mediana das melhores épocas da validação longa | 02, 8 |
+| 40 | Pesos da rede densa | Fora do git (36 MB cada); `src/busca_redes.py` os recria | restrição | 285 MB no total | — |
