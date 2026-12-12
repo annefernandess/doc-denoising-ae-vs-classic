@@ -29,3 +29,17 @@ python src/baixar_dados.py
 | `03_generalizacao`       | Ruídos não vistos no treino                        |
 | `04_comparacao_final`    | Comparação final; único uso dos conjuntos de teste |
 | `05_ocr_bonus`           | Impacto no OCR (opcional)                          |
+
+## Resultados até aqui
+
+RMSE médio nos 5 folds de validação (imagem inteira, escala [0, 1]):
+
+| Método                                          | RMSE   |
+| ----------------------------------------------- | ------ |
+| Não fazer nada                                  | 0,155  |
+| Melhor filtro clássico (correção de fundo + expansão) | 0,033  |
+| Autoencoder denso                               | 0,204  |
+| Autoencoder convolucional                       | 0,018  |
+| Autoencoder convolucional com skips             | 0,014  |
+
+Os treinos do notebook `02` levam cerca de 9 h e ficam em `resultados/`; o notebook só os lê. Os pesos do autoencoder denso (36 MB cada) não são versionados: `python src/busca_redes.py` os recria em cerca de 30 min.
