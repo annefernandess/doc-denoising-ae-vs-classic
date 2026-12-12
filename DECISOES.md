@@ -57,3 +57,6 @@
 | 53 | Redes no teste | Treino final com 3 sementes; por documento, a média das sementes | teoria | Mede a variação da inicialização sem escolher semente pelo teste | 04, 3 |
 | 54 | Comparação estatística | Wilcoxon pareado: C × melhor filtro e C × B, nos dois testes | teoria | Wilcoxon (1945); Demšar (2006); empate se a diferença < desvio entre sementes | 04, 5 |
 | 55 | Eixo 3 no teste | As 5 redes de cada tipo do 03; métrica = média das 5; filtros com os parâmetros do 03 | restrição | Nenhuma rede viu o teste; sem novo treino | 04, 6 |
+| 56 | OCR | Tesseract 5.5.5, configuração padrão (inglês) | restrição | Ajustar o OCR exigiria critério medido no teste | 05, 1 |
+| 57 | Gabarito de texto | OCR da imagem limpa; 3 páginas (1 por texto, sorteadas) transcritas à mão para medir o piso | dados | CER do OCR da limpa: 0,27%, 1,25% e 0,68% | 05, 2 |
+| 58 | Métrica do OCR | CER com espaços normalizados; C = média das 3 sementes | teoria | Levenshtein (1966) | 05, 3 |
