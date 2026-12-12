@@ -43,3 +43,5 @@ RMSE médio nos 5 folds de validação (imagem inteira, escala [0, 1]):
 | Autoencoder convolucional com skips             | 0,014  |
 
 Os treinos do notebook `02` levam cerca de 9 h e ficam em `resultados/`; o notebook só os lê. Os pesos do autoencoder denso (36 MB cada) não são versionados: `python src/busca_redes.py` os recria em cerca de 30 min.
+
+Generalização (notebook `03`, a mesma rede treinada com ruído gaussiano sintético): na intensidade de treino ela vence o melhor filtro por 8,8 dB de PSNR, mas com 3× essa intensidade ou com ruído sal e pimenta forte perde para a mediana. Treinar com uma faixa de intensidades resolve a extrapolação de intensidade, não a de tipo. Nos documentos reais, a rede treinada com ruído sintético erra 5× mais que a treinada com o ruído real. Os 10 treinos levam cerca de 2,3 h (`python src/generalizacao.py`).
