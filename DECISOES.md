@@ -52,3 +52,8 @@
 | 48 | Parâmetro dos filtros no eixo 3 | O melhor em cada condição (média nos 5 folds) | teoria | Favorece o filtro; conclusão a favor da rede fica conservadora | 03, 3 |
 | 49 | Épocas no eixo 3 | Teto 150, paciência 12 | restrição | Os mesmos da validação longa do 02; 2 de 5 folds da rede fixa pararam no teto; dobrar levaria ~5 h | 03, 2 |
 | 50 | Comparação pareada no eixo 3 | Wilcoxon por página (28 páginas) | teoria | Wilcoxon (1945); Demšar (2006) | 03, 5 |
+| 51 | Pares do teste externo | Imagem de `test/` achada no NoisyOffice (partição TE) por pixels idênticos; limpa da mesma fonte | dados | 72 pares do mesmo tamanho; correlação suja × limpa de 0,72 a 0,99 | 04, 1 |
+| 52 | Sujeiras novas no teste externo | Café e pegada novas; amassado repetido; dobra parecida | dados | Correlação máxima do resíduo com o treino: 0,23; 0,29; 0,87; 0,66 (referência 0,89) | 04, 1 |
+| 53 | Redes no teste | Treino final com 3 sementes; por documento, a média das sementes | teoria | Mede a variação da inicialização sem escolher semente pelo teste | 04, 3 |
+| 54 | Comparação estatística | Wilcoxon pareado: C × melhor filtro e C × B, nos dois testes | teoria | Wilcoxon (1945); Demšar (2006); empate se a diferença < desvio entre sementes | 04, 5 |
+| 55 | Eixo 3 no teste | As 5 redes de cada tipo do 03; métrica = média das 5; filtros com os parâmetros do 03 | restrição | Nenhuma rede viu o teste; sem novo treino | 04, 6 |
