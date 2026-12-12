@@ -46,3 +46,14 @@ def metadados(ids):
 def carregar_folds():
     """Os 5 folds de desenvolvimento. Os ids de teste só são lidos no notebook 04."""
     return json.loads(SPLIT.read_text())["folds"]
+
+
+def ruido_gaussiano(y, sigma, rng):
+    """Ruído gaussiano aditivo, cortado em [0, 1] como num pixel de 8 bits."""
+    return np.clip(y + rng.normal(0, sigma, y.shape), 0, 1).astype(np.float32)
+
+
+def sal_pimenta(y, densidade, rng):
+    """Uma fração `densidade` dos pixels vira 0 ou 1, metade de cada."""
+    u = rng.random(y.shape)
+    return np.where(u < densidade / 2, 0, np.where(u < densidade, 1, y)).astype(np.float32)

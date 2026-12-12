@@ -101,6 +101,9 @@ def treinar(cfg, pares_treino, pares_val=None, epocas=200, paciencia=None, seed=
         soma = torch.zeros((), device=DEVICE)
         n = 0
         for x, y in dados.epoca(cfg["lote"], rng):
+            if "sigma_max" in cfg:  # notebook 03: ruído gaussiano novo a cada lote, σ sorteado na faixa
+                s = rng.uniform(cfg["sigma_min"], cfg["sigma_max"])
+                x = (y + s * torch.randn_like(y)).clamp(0, 1)
             otim.zero_grad(set_to_none=True)
             saida = modelo(x)
             erro = perda(saida, y)
