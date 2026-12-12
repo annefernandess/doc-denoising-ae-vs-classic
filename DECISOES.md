@@ -29,7 +29,7 @@
 | 25 | Augmentation | Inversões horizontais e verticais; sem rotação nem brilho | teoria + dados | Simard, Steinkraus e Platt (2003); páginas alinhadas | 02, 1 |
 | 26 | Níveis de redução | 2 (campo receptivo de 33 px) | dados + CV | Maior letra 28 px; 3 níveis: RMSE 0,0435 contra 0,0239 | 02, 2 e 4.2 |
 | 27 | Convolução transposta | Kernel 4, stride 2 | teoria | Odena, Dumoulin e Olah (2016); papel sai uniforme (desvio 0,0002) | 02, 2 e 7.1 |
-| 28 | Camada oculta da rede densa | $h = \sqrt{4096 \cdot g}$ | teoria | Masters (1993) [a confirmar] | 02, 2 |
+| 28 | Camada oculta da rede densa | $h = \sqrt{4096 \cdot g}$ | teoria | Média geométrica: as duas compressões têm o mesmo fator; regra atribuída a Masters (1993) (Gu, Kelly e Xiu, 2020) | 02, 2 |
 | 29 | Larguras testadas | {8, 16, 32}; 64 excluída | restrição | 18 s por época com 64 canais, cerca de 6 h por rede | 02, 3 |
 | 30 | Busca em etapas | Triagem de 16 combinações (3 folds, 15 épocas); 3 melhores em 5 folds até 60 épocas; depois fatores, taxa de A e C e tamanhos | teoria + restrição | Jamieson e Talwalkar (2016); Bengio (2012); custo total medido de 9,4 h | 02, 3 |
 | 31 | Paciência do early stopping | 12 épocas | dados | Em 95% dos treinos, o maior intervalo entre melhoras foi de 11 épocas ou menos | 02, 3.2 |
