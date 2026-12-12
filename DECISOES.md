@@ -42,3 +42,13 @@
 | 38 | Melhor rede | C (com skips, 32 canais): RMSE 0,0139 ± 0,0016 fora do fold | CV | Vence o filtro clássico (0,0330) em 112 de 112 documentos | 02, 6 |
 | 39 | Treino final | Todo o desenvolvimento; épocas A 147, B 112, C 87 (mediana); sementes 42, 43 e 44 | teoria | Mediana das melhores épocas da validação longa | 02, 8 |
 | 40 | Pesos da rede densa | Fora do git (36 MB cada); `src/busca_redes.py` os recria | restrição | 285 MB no total | — |
+| 41 | Dados do eixo 3 | 28 páginas limpas distintas do desenvolvimento + ruído gerado a cada lote | dados | As 112 limpas são 28 páginas repetidas nas 4 sujeiras | 03, 1 |
+| 42 | Onde avaliar a generalização | Fora do fold, nos 5 folds de desenvolvimento; o teste só no 04, com as mesmas redes | restrição | O teste só pode ser lido no notebook 04 | 03, 1 |
+| 43 | Rede do eixo 3 | Configuração da rede C do notebook 02, sem nova busca | teoria | A pergunta é sobre os dados de treino, não a arquitetura | 03, 1 |
+| 44 | σ de treino | 0,1 | dados | Desvio do resíduo real: 0,0948 | 03, 1 |
+| 45 | σ de teste | 0,05; 0,1; 0,2; 0,3 (0,5× a 3×) | especificação | Interpolação e extrapolação | 03, 1 |
+| 46 | Rede de controle | σ uniforme em [0; 0,2] por lote | teoria | Treino com faixa de σ: Zhang et al. (2017), DnCNN-B; média da faixa = σ de treino | 03, 1 |
+| 47 | Densidades de sal e pimenta | 1,2% e 10,0% | dados | Mesmo MSE de entrada que o gaussiano de σ 0,1 e 0,3 | 03, 1 |
+| 48 | Parâmetro dos filtros no eixo 3 | O melhor em cada condição (média nos 5 folds) | teoria | Favorece o filtro; conclusão a favor da rede fica conservadora | 03, 3 |
+| 49 | Épocas no eixo 3 | Teto 150, paciência 12 | restrição | Os mesmos da validação longa do 02; 2 de 5 folds da rede fixa pararam no teto; dobrar levaria ~5 h | 03, 2 |
+| 50 | Comparação pareada no eixo 3 | Wilcoxon por página (28 páginas) | teoria | Wilcoxon (1945); Demšar (2006) | 03, 5 |
